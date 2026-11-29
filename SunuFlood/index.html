@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunuFlood | Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">S</span>
+                SunuFlood
+            </a>
+           
+
+            <nav class="nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="/pages/map.html">Flood Map</a>
+                <a href="/pages/report.html">Report</a>
+                <a href="/pages/alerts.html">Alerts</a>
+                <a href="/pages/emergency.html">Emergency</a>
+                <a href="/pages/about.html">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- NOTICE -->
+    <div class="notice">
+        <p>Demo data · A community concept, not an emergency service. No real-time monitoring.</p>
+        <p>Senegal · EN</p>
+    </div>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="hero">
+            <p class="eyebrow eyebrow--light">Senegal · Stay informed, act better</p>
+
+            <h1>Water is rising.<br>So is solidarity.</h1>
+
+            <p class="lead">
+                Identify affected areas, share what you observe and find ways to protect your neighborhood.
+            </p>
+
+            <div class="actions">
+                <a href="pages/map.html" class="btn btn--white">View the Map</a>
+                <a href="pages/report.html" class="btn btn--outline-light">Report a Flood</a>
+            </div>
+
+            <p class="hero-note">Every report matters. Stay safe while reporting.</p>
+            <p class="hero-credit">Close to communities, everywhere in Senegal.</p>
+            
+
+        </section>
+
+        <!-- ALERTS -->
+        <section id="alertes" class="vigilance">
+
+            <div>
+                <strong>Alert · Example</strong>
+                <p><strong>3 sample alerts in the Dakar region</strong></p>
+                <p>Keur Massar, Pikine and Guédiawaye · Fictional situation.</p>
+            </div>
+
+            <a href="pages/alerts.html" class="link">View Alerts</a>
+
+        </section>
+
+        <!-- MAP -->
+        <section id="carte" class="section container">
+
+            <p class="eyebrow">Observe · Understand · Anticipate</p>
+
+            <h2>What about your neighborhood?</h2>
+
+            <p class="sub">
+                View shared observations and their severity levels.
+            </p>
+
+            <div class="map-grid">
+
+                <div class="map">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Senegal&hl=fr&z=7&output=embed"
+                        width="100%"
+                        height="360"
+                        style="border: 0;"
+                        title="Map of Senegal">
+                    </iframe>
+                </div>
+
+                <div class="demo">
+
+                    <p class="eyebrow">Demo Overview</p>
+
+                    <h3>Reference points, not certainties.</h3>
+
+                    <div class="stats">
+                      <div>
+                         <h2 data-count="12">0</h2>
+                             <p>Sample reports</p>
+                     </div>
+
+                     <div>
+                         <h2 data-count="5">0</h2>
+                             <p>Sample localities</p>
+                    </div>    
+                    </div>
+
+                    <p class="sub">
+                        Each point represents a citizen observation.
+                        It does not guarantee a safe route or current conditions.
+                    </p>
+
+                    <a href="pages/map.html" class="btn btn--blue">Explore the Map</a>
+
+                </div>
+
+            </div>
+
+            <ul class="legend">
+                <li>High</li>
+                <li>Moderate</li>
+                <li>Low</li>
+            </ul>
+
+        </section>
+
+        <!-- REPORT -->
+        <section id="signaler" class="band band--light">
+
+            <div class="container">
+
+                <p class="eyebrow">A simple action, useful information</p>
+
+                <h2>Have you spotted a flood?</h2>
+
+                <div class="steps">
+
+                    <div>
+                        <h3>Locate the observation</h3>
+                        <p>Select your neighborhood and a nearby landmark.</p>
+                    </div>
+
+                    <div>
+                        <h3>Describe what you see</h3>
+                        <p>Add a photo and describe the flood situation.</p>
+                    </div>
+
+                    <div>
+                        <h3>Help your community</h3>
+                        <p>Your report will be reviewed before verification.</p>
+                    </div>
+
+                </div>
+
+                <a href="pages/report.html" class="btn btn--blue">Submit a Report</a>
+
+            </div>
+
+        </section>
+
+        <!-- RESOURCES -->
+        <section id="ressources" class="section container">
+
+            <h2>Resources to help you take action.</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Safety Guide</h3>
+                    <p>Simple tips to follow before, during and after a flood.</p>
+                    <a href="#ressources">Explore Resources</a>
+                </div>
+
+                <div class="card">
+                    <h3>Emergency Contacts</h3>
+                    <p>Find emergency services and local support.</p>
+                    <a href="pages/emergency.html">View Contacts</a>
+                </div>
+
+                <div class="card">
+                    <h3>Understanding Information</h3>
+                    <p>Learn the difference between an observation and a verified report.</p>
+                    <a href="#ressources">Our Method</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <h3>SunuFlood</h3>
+                <p>
+                    Stay informed. Act together.
+                    A community project to help people live better with flood risks in Senegal.
+                </p>
+            </div>
+
+            <div>
+                <h4>Stay Informed &amp; Act</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/map.html">Flood Map</a></li>
+                    <li><a href="pages/report.html">Report</a></li>
+                    <li><a href="pages/alerts.html">Alerts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Get Support</h4>
+                <ul>
+                    <li><a href="#ressources">Prevention</a></li>
+                    <li><a href="pages/emergency.html">Emergency Contacts</a></li>
+                    <li><a href="#footer">About</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 SunuFlood · Community Service Concept</p>
+            <p>Privacy · Accessibility · Demo Data</p>
+        </div>
+
+    </footer>
+    <button id="backToTop">Back to top ↑</button>
+
+    <script src="js/home.js"></script>
+
+</body>
+</html>

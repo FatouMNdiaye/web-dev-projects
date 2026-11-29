@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SunuFlood | Report a Flood</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/report.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">S</span>
+                SunuFlood
+            </a>
+
+            <nav class="nav">
+                <a href="../index.html">Home</a>
+                <a href="map.html">Flood Map</a>
+                <a href="report.html" class="active">Report</a>
+                <a href="alerts.html">Alerts</a>
+                <a href="emergency.html">Emergency</a>
+                <a href="../index.html#resources">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- DEMO NOTICE -->
+    <div class="demo-bar">
+        <div class="demo-inner">
+            <span><strong>DEMO PROJECT</strong></span>
+            <span>Community concept — reports submitted here are not sent to emergency services.</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <div class="page-heading">
+            <p class="eyebrow">COMMUNITY REPORTING</p>
+
+            <h1>Report a Flood</h1>
+
+            <p class="intro">
+                Help your community by reporting a flood situation.
+                Share the location and details so others can stay informed.
+            </p>
+        </div>
+
+        <!-- SAFETY NOTICE -->
+        <div class="notice">
+            <strong>Important:</strong>
+            This is an academic demonstration. Your report will not be sent
+            to official emergency services.
+        </div>
+
+        <p class="form-note">
+            Fields marked with * are required.
+        </p>
+
+        <div class="report-layout">
+
+            <!-- REPORT FORM -->
+            <section class="form-card">
+
+                <form id="report-form" novalidate>
+
+                    <!-- LOCATION -->
+                    <div class="form-section">
+
+                        <h2>1. Location</h2>
+
+                        <label for="place">Where is the flooding? *</label>
+
+                        <input
+                            type="text"
+                            id="place"
+                            name="place"
+                            placeholder="Enter the affected area"
+                            required
+                        >
+
+                        <p class="error" id="place-error"></p>
+
+                        
+                        <label for="landmark">Nearby landmark (optional)</label>
+
+                        <input
+                            type="text"
+                            id="landmark"
+                            name="landmark"
+                            placeholder="Example: near a school or a main road"
+                        >
+
+                        
+
+                        
+
+                    </div>
+
+                    <!-- SEVERITY -->
+                    <div class="form-section">
+
+                        <h2>2. Flood severity</h2>
+
+                        <p class="field-help">
+                            How serious is the situation?
+                        </p>
+
+                        <div class="severity-options">
+
+                            <label class="sev">
+                                <input type="radio" name="gravite" value="Low">
+                                <span>Low</span>
+                                <small>Limited water accumulation</small>
+                            </label>
+
+                            <label class="sev">
+                                <input type="radio" name="gravite" value="Moderate">
+                                <span>Moderate</span>
+                                <small>Water affecting movement</small>
+                            </label>
+
+                            <label class="sev">
+                                <input type="radio" name="gravite" value="High">
+                                <span>High</span>
+                                <small>Serious flooding or danger</small>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DATE AND TIME -->
+                    <div class="form-section">
+
+                        <h2>3. Date and time</h2>
+
+                        <div class="field-row">
+
+                            <div class="field">
+                                <label for="date">Date *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="time">Time *</label>
+                                <input type="time" id="time" name="time" required>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-section">
+
+                        <h2>4. Description</h2>
+
+                        <label for="details">Describe the situation *</label>
+
+                        <textarea
+                            id="details"
+                            name="details"
+                            rows="5"
+                            placeholder="Describe what happened, the affected streets and any visible risks..."
+                            required
+                        ></textarea>
+
+                        <p id="details-error" class="error"></p>
+
+                    </div>
+
+                    <!-- PHOTO -->
+                    <div class="form-section">
+
+                        <h2>5. Add a photo</h2>
+
+                        <label for="photo">Upload a photo (optional)</label>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept="image/*"
+                        >
+
+                        <p id="photo-name" class="field-help">
+                            No file selected.
+                        </p>
+
+                        <p id="photo-error" class="error"></p>
+
+                        <p class="field-help">
+                            Maximum file size: 10 MB.
+                        </p>
+
+                    </div>
+
+                    <!-- CONTACT -->
+                    <div class="form-section">
+
+                        <h2>6. Contact information</h2>
+
+                        <label for="name">Your name (optional)</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                        >
+
+                        <label for="contact">Phone or email (optional)</label>
+
+                        <input
+                            type="text"
+                            id="contact"
+                            name="contact"
+                            placeholder="Enter your contact information"
+                        >
+
+                    </div>
+
+                    <!-- CONFIRMATION -->
+                    <div class="form-section">
+
+                        <h2>7. Confirmation</h2>
+
+                        <label class="check-label">
+                            <input type="checkbox" id="check1">
+                            <span>I confirm that the information provided is accurate.</span>
+                        </label>
+
+                        <label class="check-label">
+                            <input type="checkbox" id="check2">
+                            <span>I understand that this is a demonstration project.</span>
+                        </label>
+
+                        <p id="check-error" class="error"></p>
+
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="btn-primary">
+                        Submit report
+                    </button>
+
+                    <div id="success" class="success" role="status" aria-live="polite">
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- SIDEBAR -->
+            <aside class="after">
+
+                <div class="urgent">
+
+                    <h2>Need immediate help?</h2>
+
+                    <p>
+                        If you or someone else is in danger, do not wait for
+                        this form. Contact the appropriate emergency services.
+                    </p>
+
+                    <a href="emergency.html" class="btn-primary">
+                        Emergency Contacts
+                    </a>
+
+                </div>
+
+                <div class="side-card">
+
+                    <h3>How reporting works</h3>
+
+                    <ol class="steps">
+                        <li>
+                            <strong>Choose a location</strong>
+                            <p>Identify the affected area.</p>
+                        </li>
+
+                        <li>
+                            <strong>Describe the situation</strong>
+                            <p>Provide details about the flooding.</p>
+                        </li>
+
+                        <li>
+                            <strong>Submit your report</strong>
+                            <p>Review your information before submitting.</p>
+                        </li>
+                    </ol>
+
+                </div>
+
+                <div class="side-card">
+
+                    <h3>Stay safe</h3>
+
+                    <p>
+                        Avoid walking or driving through floodwater.
+                        Stay away from electrical equipment and flooded roads.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div>
+                <a href="../index.html" class="footer-logo">
+                    <span class="logo-icon">S</span>
+                    SunuFlood
+                </a>
+
+                <p>
+                    A community concept for flood awareness and reporting in Senegal.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="../index.html">Home</a>
+                <a href="map.html">Flood Map</a>
+                <a href="report.html">Report a Flood</a>
+                <a href="alerts.html">Alerts</a>
+            </div>
+
+            <div>
+                <h3>Useful links</h3>
+                <a href="emergency.html">Emergency Contacts</a>
+                <a href="../index.html#resources">Resources</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 SunuFlood. Academic demonstration project.</p>
+            <p>Not an official emergency service.</p>
+        </div>
+
+    </footer>
+
+    <script src="../js/report.js"></script>
+
+</body>
+</html>

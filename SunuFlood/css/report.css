@@ -1,0 +1,897 @@
+
+/* ========================================
+   SUNUFLOOD - REPORT PAGE
+   ======================================== */
+
+/* COLORS */
+:root {
+    --navy: #12304a;
+    --blue: #17699b;
+    --teal: #0b8a8a;
+    --muted: #5a6b7d;
+    --bg: #ffffff;;
+    --white: #ffffff;
+    --line: #e3e8ef;
+
+    --red: #c0392b;
+    --amber: #9a6420;
+    --low: #2f6f9f;
+
+    --red-bg: #fde7e4;
+    --amber-bg: #fdf0d6;
+    --soft: #eaf4f5;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--navy);
+    background: var(--bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+h2 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+h3 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    max-width: 1200px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo,
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--navy);
+    font-size: 1.3rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--navy);
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav a {
+    position: relative;
+    padding: 22px 0;
+
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--navy);
+}
+
+.nav a.active {
+    font-weight: 600;
+}
+
+.nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 13px;
+
+    height: 2px;
+    background: var(--blue);
+}
+
+/* ========================================
+   DEMO BAR
+   ======================================== */
+
+.demo-bar {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+}
+
+.demo-inner {
+    max-width: 1200px;
+    min-height: 36px;
+    margin: 0 auto;
+    padding: 8px 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.demo-inner strong {
+    color: var(--navy);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+/* ========================================
+   PAGE HEADING
+   ======================================== */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-heading h1 {
+    margin-bottom: 12px;
+}
+
+.intro {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   NOTICE
+   ======================================== */
+
+.notice {
+    margin-bottom: 20px;
+    padding: 15px 18px;
+
+    border: 1px solid #e8d8b8;
+    border-left: 4px solid var(--amber);
+    border-radius: 5px;
+
+    background: var(--amber-bg);
+    color: #76501d;
+
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.notice strong {
+    color: #76501d;
+}
+
+.form-note {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+/* ========================================
+   MAIN FORM LAYOUT
+   ======================================== */
+
+.report-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.form-card {
+    min-width: 0;
+    padding: 28px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--white);
+}
+
+/* ========================================
+   FORM SECTIONS
+   ======================================== */
+
+.form-section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-section:last-of-type {
+    margin-bottom: 20px;
+}
+
+.form-section h2 {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+}
+
+.form-section > label:not(.check-label):not(.sev) {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.field-help {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   INPUTS AND TEXTAREA
+   ======================================== */
+
+.form-section input[type="text"],
+.form-section input[type="date"],
+.form-section input[type="time"],
+.form-section textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+
+    border: 1px solid #d5dfe5;
+    border-radius: 5px;
+    outline: none;
+
+    background: var(--white);
+    color: var(--navy);
+    font-size: 0.88rem;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-section textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(23, 105, 155, 0.1);
+}
+
+.form-section input::placeholder,
+.form-section textarea::placeholder {
+    color: #8b99a5;
+}
+
+/* FILE INPUT */
+.form-section input[type="file"] {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px dashed #bdcbd4;
+    border-radius: 5px;
+
+    background: #fafcfc;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+/* ========================================
+   MAP SELECTION
+   ======================================== */
+
+.map-select {
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.map-image {
+    position: relative;
+    width: 100%;
+    margin-top: 12px;
+
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #edf3f4;
+}
+
+.map-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* CLICKABLE MAP AREAS */
+.hot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+
+    border: 3px solid var(--white);
+    border-radius: 50%;
+
+    background: var(--blue);
+    box-shadow: 0 1px 6px rgba(16, 47, 73, 0.3);
+
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hot:hover {
+    background: var(--red);
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.hot.on {
+    background: var(--red);
+    border-color: var(--white);
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+/*
+   Positions are approximate.
+   Adjust them if the locations on carte.png differ.
+*/
+
+.hot[data-name="Guédiawaye"] {
+    top: 28%;
+    left: 46%;
+}
+
+.hot[data-name="Pikine"] {
+    top: 48%;
+    left: 58%;
+}
+
+.hot[data-name="Keur Massar"] {
+    top: 35%;
+    left: 78%;
+}
+
+.hot[data-name="Mbao"] {
+    top: 70%;
+    left: 70%;
+}
+
+.hot[data-name="Dalifort"] {
+    top: 53%;
+    left: 42%;
+}
+
+.selected-place {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.selected-place strong {
+    color: var(--blue);
+}
+
+/* ========================================
+   LOCATION BUTTON
+   ======================================== */
+
+.btn-secondary {
+    margin-top: 15px;
+    padding: 10px 15px;
+
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+
+    background: var(--white);
+    color: var(--blue);
+
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: var(--soft);
+}
+
+/* ========================================
+   SEVERITY OPTIONS
+   ======================================== */
+
+.severity-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.sev {
+    min-height: 100px;
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: var(--white);
+    cursor: pointer;
+
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.sev input {
+    accent-color: var(--blue);
+}
+
+.sev span {
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.sev small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.sev:has(input:checked) {
+    border-color: var(--blue);
+    background: var(--soft);
+}
+
+/* ========================================
+   DATE AND TIME
+   ======================================== */
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+}
+
+/* ========================================
+   CHECKBOXES
+   ======================================== */
+
+.check-label {
+    margin-bottom: 13px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.check-label input {
+    margin-top: 4px;
+    accent-color: var(--blue);
+}
+
+/* ========================================
+   ERRORS AND SUCCESS
+   ======================================== */
+
+.error {
+    margin-top: 7px;
+    color: var(--red);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.success {
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #b7d8c4;
+    border-radius: 5px;
+
+    background: #e9f6ed;
+    color: #24663a;
+
+    font-size: 0.86rem;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+   ======================================== */
+
+.btn-primary {
+    min-height: 44px;
+    padding: 12px 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+
+    background: var(--blue);
+    color: var(--white);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+}
+
+.form-card > form > .btn-primary {
+    width: 100%;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.after {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.urgent,
+.side-card {
+    padding: 22px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--white);
+}
+
+.urgent {
+    border-top: 4px solid var(--red);
+}
+
+.urgent h2 {
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.urgent p,
+.side-card p {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.urgent .btn-primary {
+    width: 100%;
+    text-align: center;
+}
+
+.side-card h3 {
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   SIDEBAR STEPS
+   ======================================== */
+
+.steps {
+    padding-left: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    list-style: decimal;
+}
+
+.steps li {
+    padding-left: 5px;
+    color: var(--blue);
+    font-size: 0.85rem;
+}
+
+.steps strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.steps p {
+    margin-bottom: 0;
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    margin-top: 20px;
+    padding: 40px 24px 0;
+
+    background: var(--navy);
+    color: var(--white);
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-logo {
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.footer-logo .logo-icon {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.footer-grid h3 {
+    margin-bottom: 15px;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.footer-grid p {
+    max-width: 330px;
+    color: #d0dce4;
+    font-size: 0.84rem;
+}
+
+.footer-grid a:not(.footer-logo) {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #d0dce4;
+    font-size: 0.84rem;
+}
+
+.footer-grid a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    min-height: 55px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-bottom p {
+    color: #c6d3dc;
+    font-size: 0.76rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1000px) {
+
+    .header-inner {
+        height: auto;
+        min-height: 64px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .nav a {
+        padding: 7px 0;
+    }
+
+    .nav a.active::after {
+        bottom: 0;
+    }
+
+    .report-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .after {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .urgent {
+        grid-column: 1 / -1;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 25px 18px 35px;
+    }
+
+    .demo-inner {
+        padding: 9px 18px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .form-card {
+        padding: 20px 16px;
+    }
+
+    .severity-options {
+        grid-template-columns: 1fr;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .after {
+        grid-template-columns: 1fr;
+    }
+
+    .urgent {
+        grid-column: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+    }
+}

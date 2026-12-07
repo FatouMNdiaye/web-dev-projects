@@ -1,0 +1,23 @@
+[
+  {
+    "id": "a1",
+    "title": "React Lab 4",
+    "course": "Web Development",
+    "dueDate": "2026-12-12",
+    "done": false
+  },
+  {
+    "id": "a2",
+    "title": "Probability exercises",
+    "course": "Probability and Statistics",
+    "dueDate": "2026-12-10",
+    "done": false
+  },
+  {
+    "id": "a3",
+    "title": "Differential equations",
+    "course": "Mathematics",
+    "dueDate": "2026-12-05",
+    "done": true
+  }
+]

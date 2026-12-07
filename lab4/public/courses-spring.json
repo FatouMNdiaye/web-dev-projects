@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cs220",
+    "code": "CS220",
+    "title": "Data Structures",
+    "seats": 35,
+    "enrolled": 10
+  },
+  {
+    "id": "ma210",
+    "code": "MA210",
+    "title": "Calculus II",
+    "seats": 45,
+    "enrolled": 22
+  },
+  {
+    "id": "cs330",
+    "code": "CS330",
+    "title": "Artificial Intelligence",
+    "seats": 30,
+    "enrolled": 8
+  }
+]

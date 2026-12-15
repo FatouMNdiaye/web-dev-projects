@@ -23,7 +23,8 @@ app.use(
   cors({
     origin: function (origin, callback) {
       // Allow requests with no origin (for example Postman/curl) or allowed frontend origins
-      if (!origin || allowedOrigins.includes(origin)) {
+      const isVercel = origin && origin.endsWith(".vercel.app");
+      if (!origin || allowedOrigins.includes(origin) || isVercel) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS: " + origin));
@@ -535,3 +536,4 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log("Server running on port " + PORT);
 });
+

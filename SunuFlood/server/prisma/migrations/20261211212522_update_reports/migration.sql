@@ -1,4 +1,4 @@
-/*
+﻿/*
   Warnings:
 
   - You are about to drop the column `title` on the `report` table. All the data in the column will be lost.
@@ -7,7 +7,7 @@
 
 */
 -- AlterTable
-ALTER TABLE `report` DROP COLUMN `title`,
+ALTER TABLE `Report` DROP COLUMN `title`,
     ADD COLUMN `contact` VARCHAR(191) NULL,
     ADD COLUMN `date` VARCHAR(191) NOT NULL,
     ADD COLUMN `landmark` VARCHAR(191) NULL,
@@ -16,4 +16,5 @@ ALTER TABLE `report` DROP COLUMN `title`,
     MODIFY `status` VARCHAR(191) NOT NULL DEFAULT 'Pending';
 
 -- AlterTable
-ALTER TABLE `user` MODIFY `role` VARCHAR(191) NOT NULL DEFAULT 'User';
+ALTER TABLE `User` MODIFY `role` VARCHAR(191) NOT NULL DEFAULT 'User';
+

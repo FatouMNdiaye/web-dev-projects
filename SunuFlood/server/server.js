@@ -4,13 +4,14 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
 
-const { PrismaMariaDb } = require("@prisma/adapter-mariadb");//to communicate with the database
-const { PrismaClient } = require("@prisma/client");//to manipulate the data 
+const { PrismaMariaDb } = require("@prisma/adapter-mariadb");
+const { PrismaClient } = require("@prisma/client");
 
 const app = express();
 
-// ----- MIDDLEWARE 
+// ----- MIDDLEWARE -----
 // Allow the frontend to talk to this backend.
+// We allow the configured CLIENT_URL and common local Vite ports (5173-5175).
 const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://localhost:5173",
@@ -42,20 +43,35 @@ function getDbConfig() {
   if (dbUrl) {
     try {
       const url = new URL(dbUrl);
-      return {
+      const sslMode = (url.searchParams.get("ssl-mode") || url.searchParams.get("sslmode") || "").toUpperCase();
+      const useSsl =
+        process.env.DB_SSL === "true" ||
+        sslMode === "REQUIRED" ||
+        sslMode === "VERIFY_CA" ||
+        sslMode === "VERIFY_IDENTITY" ||
+        (url.hostname && url.hostname.includes("aivencloud.com"));
+
+      const config = {
         host: url.hostname,
         port: Number(url.port || 3306),
-        user: url.username,
-        password: url.password,
+        user: decodeURIComponent(url.username),
+        password: decodeURIComponent(url.password),
         database: url.pathname.replace("/", ""),
         connectionLimit: 5,
       };
+
+      // Aiven MySQL requires SSL. This enables SSL for hosted databases.
+      if (useSsl) {
+        config.ssl = { rejectUnauthorized: false };
+      }
+
+      return config;
     } catch (error) {
       console.log("Could not parse DATABASE_URL, using DB_* variables.");
     }
   }
 
-  return {
+  const config = {
     host: process.env.DB_HOST || "localhost",
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || "root",
@@ -63,10 +79,17 @@ function getDbConfig() {
     database: process.env.DB_NAME || "sunuflood_db",
     connectionLimit: 5,
   };
+
+  if (process.env.DB_SSL === "true") {
+    config.ssl = { rejectUnauthorized: false };
+  }
+
+  return config;
 }
 
 const adapter = new PrismaMariaDb(getDbConfig());
 const prisma = new PrismaClient({ adapter });
+
 
 // ----- HELPER FUNCTIONS -----
 

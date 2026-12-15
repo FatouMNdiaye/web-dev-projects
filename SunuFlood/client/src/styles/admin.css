@@ -1,0 +1,513 @@
+
+/* ========================================
+   SUNUFLOOD - ADMIN DASHBOARD
+======================================== */
+
+/* GENERAL LAYOUT */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f7fa;
+    font-family: inherit;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: var(--navy);
+    padding: 30px 20px;
+     margin-top: 15px;
+    color: white;
+}
+
+.admin-sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.admin-sidebar p {
+    color: #a9c5d8;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.admin-sidebar button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.admin-sidebar button:hover,
+.admin-sidebar button.active {
+    background: var(--blue);
+
+}
+
+.admin-layout {
+    gap: px;
+}
+/* MAIN CONTENT */
+
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.admin-content h1 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.admin-content > section > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* WELCOME SECTION */
+
+.welcome-box {
+    background: linear-gradient(120deg, #12304a, #17699b);
+    color: white;
+    padding: 30px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.welcome-box p {
+    color: #a9dce0;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.welcome-box h1 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.welcome-box span {
+    color: #e2edf4;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 23px;
+    background: #eaf4f5;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+}
+
+.stat-card:nth-child(2) {
+    background: #fff4e5;
+    border-left-color: #e99a32;
+}
+
+.stat-card:nth-child(3) {
+    background: #e8f5ef;
+    border-left-color: #22966d;
+}
+
+.stat-card:nth-child(4) {
+    background: #fcebea;
+    border-left-color: #e74c3c;
+}
+
+.stat-card h2 {
+    color: var(--navy);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* REPORTS CARD */
+
+.reports-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.reports-card h1 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.reports-card > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* PANEL HEADER */
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    color: var(--navy);
+    font-size: 1.2rem;
+}
+
+/* SEARCH AND FILTERS */
+
+.report-filters {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.report-filters input,
+.report-filters select {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+    color: var(--navy);
+    font: inherit;
+}
+
+.report-filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.report-filters select {
+    min-width: 170px;
+}
+
+.report-filters input:focus,
+.report-filters select:focus {
+    outline: 2px solid var(--blue);
+    border-color: var(--blue);
+}
+
+/* REPORTS TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reports-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reports-card th,
+.reports-card td {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.reports-card th {
+    background: #eaf4f5;
+    color: var(--navy);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.reports-card td {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.reports-card tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* REPORT PHOTOS */
+
+.report-thumbnail {
+    width: 75px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.no-photo {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.report-photo {
+    margin-top: 25px;
+}
+
+.report-photo h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.report-photo img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+
+/* REPORT STATUS */
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status.pending {
+    background: #fff4e5;
+    color: #b66b0b;
+}
+
+.status.validated {
+    background: #e8f5ef;
+    color: #168052;
+}
+
+.status.rejected {
+    background: #fcebea;
+    color: #c0392b;
+}
+
+/* REPORT DETAILS */
+
+.report-details {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f4f7fa;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.report-details h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.report-details p {
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.report-details strong {
+    color: var(--navy);
+}
+
+/* REPORT ACTIONS */
+
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.report-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.validate-btn {
+    background: #22966d;
+}
+
+.reject-btn {
+    background: #e99a32;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}
+
+.validate-btn:hover,
+.reject-btn:hover,
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+/* LINKS AND EMPTY MESSAGE */
+
+.link-action {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-action:hover {
+    text-decoration: underline;
+}
+
+.empty-message {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+
+/* ========================================
+   MANAGE USERS
+======================================== */
+
+.user-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin: 20px 0;
+    background: #eaf4f5;
+    border-left: 5px solid var(--blue);
+    border-radius: 6px;
+}
+
+.user-summary h2 {
+    color: var(--navy);
+    font-size: 1.8rem;
+}
+
+.user-summary p {
+    color: var(--muted);
+}
+
+.user-form {
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #f4f7fa;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.user-form h2 {
+    color: var(--navy);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+}
+
+.user-form form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.user-form input,
+.user-form select,
+.user-actions select,
+.user-search input {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+    color: var(--navy);
+    font: inherit;
+}
+
+.user-form input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.user-form select {
+    min-width: 120px;
+}
+
+.add-user-btn {
+    padding: 12px 20px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-user-btn:hover {
+    background: var(--navy);
+}
+
+.user-search {
+    margin-bottom: 20px;
+}
+
+.user-search input {
+    width: 100%;
+}
+
+.user-role {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.user-role.user {
+    background: #eaf4f5;
+    color: var(--blue);
+}
+
+.user-role.admin {
+    background: #fff4e5;
+    color: #b66b0b;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-actions select {
+    min-width: 95px;
+}
